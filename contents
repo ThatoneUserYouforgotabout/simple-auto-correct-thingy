@@ -1,0 +1,35 @@
+import difflib
+
+def check_spelling():
+    file_path = "test.vocab.txt"
+    
+    try:
+        with open(file_path, "r") as file:
+            vocab_list = file.read().lower().split()    
+    except FileNotFoundError:
+        print(f"Error: The file '{file_path}' was not found.")
+        return 
+
+    sentence = input("talk.: ").strip().lower()
+
+    if sentence in vocab_list:
+        print(f"'{sentence}' is spelled correctly!")
+    else:
+        matches = difflib.get_close_matches(sentence, vocab_list)
+        if matches:
+            print(f"'{sentence}' is NOT in the dictionary. Did you mean: {', '.join(matches)}?")
+        else:
+            print(f"'{sentence}' is NOT in the dictionary and no close matches were found.")
+
+        choice = input("do you want to add it to the dictionary? (yes/no): ").strip().lower()
+        if choice == "yes":
+            with open(file_path, "a") as file:
+                file.write(f"{sentence}\n")
+            print(f"'{sentence}' has been added to the dictionary.")
+        elif choice == "no":
+            print(f"'{sentence}' was not added to the dictionary")
+        else:
+            print("Invalid choice you idiot. Please enter 'yes' or 'no'.")
+
+if __name__ == "__main__":
+    check_spelling()
